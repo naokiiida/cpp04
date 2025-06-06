@@ -13,6 +13,22 @@ Animal::Animal(const std::string& animalType, const std::string& animalSound) : 
     return ;
 }
 
+Animal::Animal(const Animal& other) : type(other.type), sound(other.sound)
+{
+    std::cout << type << " copied in base class" << std::endl;
+}
+
+Animal& Animal::operator=(const Animal& other)
+{
+    if (this != &other)
+    {
+        type = other.type;
+        sound = other.sound;
+    }
+    std::cout << type << " assigned in base class" << std::endl;
+    return *this;
+}
+
 void Animal::makeSound(void) const
 {
     std::cout << type << " says " << sound << "\n";

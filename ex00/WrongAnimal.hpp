@@ -6,6 +6,8 @@ class WrongAnimal
 {
     public:
         WrongAnimal(void);
+        WrongAnimal(const WrongAnimal& other);
+        WrongAnimal& operator=(const WrongAnimal& other);
         void makeSound(void) const;
         std::string getSound(void) const;
         std::string getType(void) const;

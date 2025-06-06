@@ -7,6 +7,18 @@ Cat::Cat(void) : Animal("Cat", "Meow")
     return ;
 }
 
+Cat::Cat(const Cat& other) : Animal(other) {
+    std::cout << type << " copied in derived class" << std::endl;
+}
+
+Cat& Cat::operator=(const Cat& other) {
+    if (this != &other) {
+        Animal::operator=(other);
+    }
+    std::cout << type << " assigned in derived class" << std::endl;
+    return *this;
+}
+
 Cat::~Cat(void)
 {
     std::cout << type << " destructed in derived class" << std::endl;
