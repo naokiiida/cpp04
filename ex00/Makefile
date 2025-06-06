@@ -3,7 +3,7 @@ CXX:=c++
 SAN := -fsanitize=address -g
 CFLAGS := -Wall -Wextra -Werror -Wshadow -Wno-shadow -std=c++98
 ODIR=obj/
-SRCS:=main.cpp Animal.cpp Dog.cpp Cat.cpp
+SRCS:=main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
 OBJS= $(SRCS:%.cpp=$(ODIR)%.o)
 
 all: $(NAME)

@@ -30,6 +30,6 @@ std::string Animal::getType(void) const
 
 Animal::~Animal(void)
 {
-    std::cout << type << "destructed" << std::endl;
+    std::cout << type << " destructed in base class" << std::endl;
     return ;
 }

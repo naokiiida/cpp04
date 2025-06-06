@@ -3,6 +3,6 @@
 
 WrongCat::WrongCat(void) : WrongAnimal("WrongCat", "Meow")
 {
-    std::cout << type << " constructed" << std::endl;
+    std::cout << type << " constructed in WrongCat class" << std::endl;
     return ;
 }

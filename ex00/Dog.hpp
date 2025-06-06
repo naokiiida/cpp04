@@ -6,7 +6,8 @@ class Dog: public Animal
 {
   public:
     Dog(void);
+    ~Dog(void);
+    void makeSound(void) const override;
 };
 
 #endif
-
