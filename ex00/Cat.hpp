@@ -9,7 +9,7 @@ class Cat: public Animal
     Cat(const Cat& other);
     Cat& operator=(const Cat& other);
     ~Cat(void);
-    void makeSound(void) const override;
+    void makeSound(void) const; //override
 };
 
 #endif
