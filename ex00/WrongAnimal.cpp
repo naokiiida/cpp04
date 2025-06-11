@@ -1,51 +1,47 @@
 #include "WrongAnimal.hpp"
 #include <iostream>
-
 WrongAnimal::WrongAnimal(void) : type("WrongAnimal"), sound("<SILENCE>")
 {
-    std::cout << type << " constructed in base class" << std::endl;
-    return ;
+	std::cout << type << " constructed in base class\n";
 }
-
-WrongAnimal::WrongAnimal(const std::string& animalType, const std::string& animalSound) : type(animalType), sound(animalSound)
+WrongAnimal::WrongAnimal(const std::string &animalType,
+							const std::string &animalSound)
+	: type(animalType), sound(animalSound)
 {
-    std::cout << type << " constructed in base class with animalSound" << std::endl;
-    return ;
+	std::cout << type << " constructed in base class with animalSound\n";
 }
-
-WrongAnimal::WrongAnimal(const WrongAnimal& other) : type(other.type), sound(other.sound)
+WrongAnimal::WrongAnimal(const WrongAnimal &other)
+	: type(other.type), sound(other.sound)
 {
-    std::cout << type << " copied in base class" << std::endl;
+	std::cout << type << " copied in base class\n";
 }
-
-WrongAnimal& WrongAnimal::operator=(const WrongAnimal& other)
+WrongAnimal &
+WrongAnimal::operator=(const WrongAnimal &other)
 {
-    if (this != &other)
-    {
-        type = other.type;
-        sound = other.sound;
-    }
-    std::cout << type << " assigned in base class" << std::endl;
-    return *this;
+	if (this != &other)
+	{
+		type = other.type;
+		sound = other.sound;
+	}
+	std::cout << type << " assigned in base class\n";
+	return *this;
 }
-
-void WrongAnimal::makeSound(void) const
+void
+WrongAnimal::makeSound(void) const
 {
-    std::cout << type << " says " << sound << "\n";
+	std::cout << type << " says " << sound << "\n";
 }
-
-std::string WrongAnimal::getSound(void) const
+std::string
+WrongAnimal::getSound(void) const
 {
-    return sound;
+	return sound;
 }
-
-std::string WrongAnimal::getType(void) const
+std::string
+WrongAnimal::getType(void) const
 {
-    return type;
+	return type;
 }
-
 WrongAnimal::~WrongAnimal(void)
 {
-    std::cout << type << " destructed in base class" << std::endl;
-    return ;
+	std::cout << type << " destructed in base class\n";
 }
