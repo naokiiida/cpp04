@@ -1,47 +1,47 @@
 #include "WrongAnimal.hpp"
 #include <iostream>
-WrongAnimal::WrongAnimal(void) : type("WrongAnimal"), sound("<SILENCE>")
+WrongAnimal::WrongAnimal(void) : _type("WrongAnimal"), _sound("<SILENCE>")
 {
-	std::cout << type << " constructed in base class\n";
+	std::cout << _type << " constructed in base class\n";
 }
 WrongAnimal::WrongAnimal(const std::string &animalType,
 							const std::string &animalSound)
-	: type(animalType), sound(animalSound)
+	: _type(animalType), _sound(animalSound)
 {
-	std::cout << type << " constructed in base class with animalSound\n";
+	std::cout << _type << " constructed in base class with animalSound\n";
 }
 WrongAnimal::WrongAnimal(const WrongAnimal &other)
-	: type(other.type), sound(other.sound)
+	: _type(other._type), _sound(other._sound)
 {
-	std::cout << type << " copied in base class\n";
+	std::cout << _type << " copied in base class\n";
 }
 WrongAnimal &
 WrongAnimal::operator=(const WrongAnimal &other)
 {
 	if (this != &other)
 	{
-		type = other.type;
-		sound = other.sound;
+		_type = other._type;
+		_sound = other._sound;
 	}
-	std::cout << type << " assigned in base class\n";
+	std::cout << _type << " assigned in base class\n";
 	return *this;
 }
 void
 WrongAnimal::makeSound(void) const
 {
-	std::cout << type << " says " << sound << "\n";
+	std::cout << _type << " says " << _sound << "\n";
 }
 std::string
 WrongAnimal::getSound(void) const
 {
-	return sound;
+	return _sound;
 }
 std::string
 WrongAnimal::getType(void) const
 {
-	return type;
+	return _type;
 }
 WrongAnimal::~WrongAnimal(void)
 {
-	std::cout << type << " destructed in base class\n";
+	std::cout << _type << " destructed in base class\n";
 }

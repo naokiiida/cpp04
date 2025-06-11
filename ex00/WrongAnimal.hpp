@@ -14,7 +14,9 @@ class WrongAnimal
 
   protected:
 	WrongAnimal(const std::string &animalType, const std::string &animalSound);
-	std::string type;
-	std::string sound;
+
+  private:
+	std::string _type;
+	std::string _sound;
 };
 #endif

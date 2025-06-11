@@ -1,45 +1,45 @@
 #include "Animal.hpp"
 #include <iostream>
-Animal::Animal(void) : type("Animal"), sound("<SILENCE>")
+Animal::Animal(void) : _type("Animal"), _sound("<SILENCE>")
 {
-	std::cout << type << " constructed in base class\n";
+	std::cout << _type << " constructed in base class\n";
 }
 Animal::Animal(const std::string &animalType, const std::string &animalSound)
-	: type(animalType), sound(animalSound)
+	: _type(animalType), _sound(animalSound)
 {
-	std::cout << type << " constructed in base class with animalSound\n";
+	std::cout << _type << " constructed in base class with animalSound\n";
 }
-Animal::Animal(const Animal &other) : type(other.type), sound(other.sound)
+Animal::Animal(const Animal &other) : _type(other._type), _sound(other._sound)
 {
-	std::cout << type << " copied in base class\n";
+	std::cout << _type << " copied in base class\n";
 }
 Animal &
 Animal::operator=(const Animal &other)
 {
 	if (this != &other)
 	{
-		type = other.type;
-		sound = other.sound;
+		_type = other._type;
+		_sound = other._sound;
 	}
-	std::cout << type << " assigned in base class\n";
+	std::cout << _type << " assigned in base class\n";
 	return *this;
 }
 void
 Animal::makeSound(void) const
 {
-	std::cout << type << " says " << sound << "\n";
+	std::cout << _type << " says " << _sound << "\n";
 }
 std::string
 Animal::getSound(void) const
 {
-	return sound;
+	return _sound;
 }
 std::string
 Animal::getType(void) const
 {
-	return type;
+	return _type;
 }
 Animal::~Animal(void)
 {
-	std::cout << type << " destructed in base class\n";
+	std::cout << _type << " destructed in base class\n";
 }
