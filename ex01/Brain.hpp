@@ -10,8 +10,8 @@ class Brain
 	~Brain();
 	std::string getIdea(unsigned int index) const;
 	void setIdea(unsigned int index, const std::string &idea);
-  private:
 	static const unsigned int COUNT_IDEAS = 100;
+  private:
 	std::string _ideas[COUNT_IDEAS];
 	void copyIdeas(const Brain &other);
 };
