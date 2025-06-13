@@ -7,5 +7,6 @@
 
 int main(void)
 {
-    Animal animal;
+    //this will fail. you cannot call abstract class
+    // Animal animal;
 }

@@ -20,14 +20,14 @@ Cat &Cat::operator=(const Cat &other)
 }
 void Cat::setIdea(unsigned int index, const std::string &idea)
 {
-	if (_brain && index < Brain::COUNT_IDEAS)
+	if (_brain != 0 && index < Brain::COUNT_IDEAS)
 	{ // Check bounds
 		_brain->setIdea(index, idea);
 	}
 }
 std::string Cat::getIdea(unsigned int index) const
 {
-	if (_brain && index < Brain::COUNT_IDEAS)
+	if (_brain != 0 && index < Brain::COUNT_IDEAS)
 	{ // Check bounds
 		return _brain->getIdea(index);
 	}

@@ -31,13 +31,13 @@ void Dog::makeSound(void) const
 }
 
 void Dog::setIdea(unsigned int index, const std::string& idea) {
-    if (_brain && index < 100) { // Check bounds
+    if (_brain != 0 && index < 100) { // Check bounds
         _brain->setIdea(index, idea);
     }
 }
 
 std::string Dog::getIdea(unsigned int index) const {
-    if (_brain && index < 100) { // Check bounds
+    if (_brain != 0 && index < 100) { // Check bounds
         return _brain->getIdea(index);
     }
     return "";

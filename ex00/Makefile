@@ -57,14 +57,6 @@ leak-detailed: $(OBJS)
 	$(CXX) $(CFLAGS) $(SAN) -fno-omit-frame-pointer -o $(NAME) $^
 	ASAN_OPTIONS=detect_leaks=1:abort_on_error=1:detect_stack_use_after_return=1 ./$(NAME)
 
-# Cppcheck static analysis
-cppcheck:
-	cppcheck --enable=all --std=c++98 --suppress=missingIncludeSystem --suppress=unusedFunction --suppress=unmatchedSuppression --inline-suppr --error-exitcode=1 $(SRCS)
-
-# Dr. Memory (if available on system)
-drmemory: $(NAME)
-	drmemory -batch -- ./$(NAME)
-
 format:
 	clang-format -i $(SRCS) *.hpp 2>/dev/null || true
 
